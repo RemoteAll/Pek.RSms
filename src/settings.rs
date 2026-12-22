@@ -41,6 +41,12 @@ pub struct SmsData {
     pub access_secret: String,
     /// 签名
     pub sign_name: String,
+    /// 是否用于手机注册验证码（对齐 C# `Pek.Sms.SmsData.SmsRegister`）
+    pub sms_register: bool,
+    /// 是否用于手机登录验证码（对齐 C# `Pek.Sms.SmsData.SmsLogin`）
+    pub sms_login: bool,
+    /// 是否用于找回密码验证码（对齐 C# `Pek.Sms.SmsData.SmsPassword`）
+    pub sms_password: bool,
     /// 排序（越小越先；同一类型失败后自动切换下一个）
     pub order: i32,
     /// 请求超时（毫秒；默认 60000）
@@ -67,6 +73,9 @@ impl Default for SmsData {
             access_key: String::new(),
             access_secret: String::new(),
             sign_name: String::new(),
+            sms_register: false,
+            sms_login: false,
+            sms_password: false,
             order: 0,
             timeout: 60_000,
             security: false,
@@ -89,6 +98,9 @@ impl std::fmt::Debug for SmsData {
             .field("access_key", &self.access_key)
             .field("access_secret", &"***")
             .field("sign_name", &self.sign_name)
+            .field("sms_register", &self.sms_register)
+            .field("sms_login", &self.sms_login)
+            .field("sms_password", &self.sms_password)
             .field("order", &self.order)
             .field("timeout", &self.timeout)
             .field("security", &self.security)
